@@ -124,7 +124,7 @@ class MAPLE(SequentialRecommender):
     def _update_prototypes_ema(self, h, prototypes, alpha):
         with torch.no_grad():
             p_norm = F.normalize(prototypes, dim=-1)
-            sim = torch.matmul(prototypes, p_norm.T)
+            sim = torch.matmul(h, p_norm.T)
             assign_idx = torch.argmax(sim, dim=-1)
             K = prototypes.shape[0]
             mask = F.one_hot(assign_idx, num_classes=K).float()
